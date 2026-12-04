@@ -1,6 +1,6 @@
 # hdfk7-boot
 
-`hdfk7-boot` 是一套基于 Spring Boot 4.1.2、Spring Cloud 2025.1.4、Spring Cloud Alibaba 2025.1.0.0 和 Java 21 的微服务基础框架。项目通过 BOM、父 POM、公共协议模块和多个 starter 统一依赖版本与基础能力，并提供 Spring MVC 服务和 Gateway 示例。
+`hdfk7-boot` 是一套基于 Spring Boot 4.1.3、Spring Cloud 2025.1.5、Spring Cloud Alibaba 2025.1.0.0 和 Java 21 的微服务基础框架。项目通过 BOM、父 POM、公共协议模块和多个 starter 统一依赖版本与基础能力，并提供 Spring MVC 服务和 Gateway 示例。
 
 ## 功能
 
@@ -43,9 +43,10 @@
 
 | 依赖 | 版本 |
 | --- | --- |
-| Spring Boot | `4.1.2` |
-| Spring Cloud | `2025.1.4` |
+| Spring Boot | `4.1.3` |
+| Spring Cloud | `2025.1.5` |
 | Spring Cloud Alibaba | `2025.1.0.0` |
+| Nacos Client | `3.1.1` |
 | Springdoc OpenAPI | `3.2.0` |
 | Swagger Annotations | `2.2.55` |
 | Redisson | `4.8.0` |
@@ -56,6 +57,10 @@
 | XXL-JOB | `3.5.0` |
 | Flatten Maven Plugin | `1.9.0` |
 | Java | `21` |
+
+### Nacos Client 版本管理
+
+Nacos Client 由 Spring Cloud Alibaba BOM 管理。`2025.1.0.0` 对应 `3.1.1`，应用通过 `hdfk7-boot-starter-discovery` 传递引入。
 
 ## 使用方式
 
