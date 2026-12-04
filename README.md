@@ -1,6 +1,6 @@
 # hdfk7-boot
 
-`hdfk7-boot` 是一套基于 Spring Boot 4.1.3、Spring Cloud 2025.1.5、Spring Cloud Alibaba 2025.1.0.0 和 Java 21 的微服务基础框架。项目通过 BOM、父 POM、公共协议模块和多个 starter 统一依赖版本与基础能力，并提供 Spring MVC 服务和 Gateway 示例。
+`hdfk7-boot` 是一套基于 Spring Boot 4.2.0、Spring Cloud 2026.0.0、Spring Cloud Alibaba 2025.1.0.0 和 Java 21 的微服务基础框架。项目通过 BOM、父 POM、公共协议模块和多个 starter 统一依赖版本与基础能力，并提供 Spring MVC 服务和 Gateway 示例。
 
 ## 功能
 
@@ -13,7 +13,7 @@
 - 统一返回结果、统一异常处理
 - 雪花算法 ID 生成器
 - 日志切面、防重复提交切面
-- Hutool、Jackson、MapStruct、Springdoc OpenAPI 3.2.0、Scalar
+- Hutool、Jackson、MapStruct、Springdoc OpenAPI 3.2.1、Scalar
 - Gateway 和普通 Web 服务示例工程
 
 ## 模块
@@ -43,20 +43,26 @@
 
 | 依赖 | 版本 |
 | --- | --- |
-| Spring Boot | `4.1.3` |
-| Spring Cloud | `2025.1.5` |
-| Spring Cloud Alibaba | `2025.1.0.0` |
+| Spring Boot | `4.2.0` |
+| Spring Cloud | `2026.0.0` |
+| Spring Cloud Alibaba | `2025.1.0.0`（上游 2026.0 适配版待发布） |
 | Nacos Client | `3.1.1` |
-| Springdoc OpenAPI | `3.2.0` |
-| Swagger Annotations | `2.2.55` |
+| Springdoc OpenAPI | `3.2.1` |
+| Swagger Annotations | `2.2.56` |
 | Redisson | `4.8.0` |
-| MyBatis-Plus | `3.5.18.1` |
+| MyBatis-Plus | `3.5.19` |
 | ShardingSphere | `5.5.3` |
 | Hutool | `5.8.48` |
 | MapStruct | `1.6.3` |
 | XXL-JOB | `3.5.0` |
-| Flatten Maven Plugin | `1.9.0` |
+| Flatten Maven Plugin | `1.10.1` |
 | Java | `21` |
+
+### Spring Boot 4.2 迁移
+
+- 使用 RabbitMQ 0.9 的服务引入 `spring-boot-starter-rabbitmq`，继续使用原有 `spring.rabbitmq.*` 配置。
+- 服务间 HTTP 请求注入 `@LoadBalanced RestClient.Builder` 并调用 `build()`。原 `loadBalancedRestTemplate` bean 已迁移为 `loadBalancedRestClientBuilder`。
+- 使用网关代理服务文档时，服务需启用 `server.request.header.forwarded.strategy=framework`，网关需传递 `X-Forwarded-Prefix`。Discovery starter 在 MVC Scalar 使用 `x-forwarded` 命名时默认启用前缀解析，服务可显式覆盖。
 
 ### Nacos Client 版本管理
 
@@ -146,7 +152,7 @@ spring:
       - nacos:${spring.application.name}?refreshEnabled=true
 ```
 
-当前 BOM 管理 Springdoc 3.2.0。以下配置显式选择 OpenAPI 3.0。仓库内两个示例的本地 application.yml 仅包含 Nacos 接入配置。
+当前 BOM 管理 Springdoc 3.2.1。以下配置显式选择 OpenAPI 3.0。仓库内两个示例的本地 application.yml 仅包含 Nacos 接入配置。
 
 ```yaml
 springdoc:

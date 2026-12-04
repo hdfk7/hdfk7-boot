@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.context.properties.bind.BindResult;
 import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.web.server.ForwardedRequestHeaders.Naming;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.util.ClassUtils;
@@ -24,6 +25,12 @@ public class DiscoveryEnvironmentPostProcessor implements EnvironmentPostProcess
         if (supportsWebMvcScalar(environment, application)) {
             defaults.put("springdoc.api-docs.enabled", true);
             defaults.put("scalar.enabled", true);
+            Naming forwardedNaming = Binder.get(environment)
+                    .bind("server.request.header.forwarded.naming", Naming.class)
+                    .orElse(Naming.X_FORWARDED);
+            if (forwardedNaming == Naming.X_FORWARDED) {
+                defaults.put("server.request.header.forwarded.use-prefix", true);
+            }
         }
         environment.getPropertySources().addLast(new MapPropertySource(PROPERTY_SOURCE_NAME, defaults));
     }
