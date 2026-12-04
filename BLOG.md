@@ -68,7 +68,7 @@ Nacos Client 的版本跟随 Spring Cloud Alibaba BOM，详见 [Nacos Client 版
 <parent>
     <groupId>cn.hdfk7.boot</groupId>
     <artifactId>hdfk7-boot-parent</artifactId>
-    <version>4.0.1-SNAPSHOT</version>
+    <version>4.2.0-SNAPSHOT</version>
 </parent>
 ```
 

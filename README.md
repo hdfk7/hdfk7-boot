@@ -36,7 +36,7 @@
 当前版本：
 
 ```text
-4.0.1-SNAPSHOT
+4.2.0-SNAPSHOT
 ```
 
 适配版本：
@@ -70,7 +70,7 @@ Nacos Client 由 Spring Cloud Alibaba BOM 管理。`2025.1.0.0` 对应 `3.1.1`�
 <parent>
     <groupId>cn.hdfk7.boot</groupId>
     <artifactId>hdfk7-boot-parent</artifactId>
-    <version>4.0.1-SNAPSHOT</version>
+    <version>4.2.0-SNAPSHOT</version>
 </parent>
 ```
 
@@ -82,7 +82,7 @@ Nacos Client 由 Spring Cloud Alibaba BOM 管理。`2025.1.0.0` 对应 `3.1.1`�
         <dependency>
             <groupId>cn.hdfk7.boot</groupId>
             <artifactId>hdfk7-boot-dependencies</artifactId>
-            <version>4.0.1-SNAPSHOT</version>
+            <version>4.2.0-SNAPSHOT</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -264,7 +264,7 @@ algorithmClassName: cn.hdfk7.boot.starter.shardingsphere.algorithm.HalfYearRange
 mvn -f pom.xml clean install
 ```
 
-默认版本来自 `.mvn/maven.config` 中的 `revision=4.0.1` 和 `changelist=-SNAPSHOT`。发布或覆盖单个框架模块版本时，可使用 `hdfk7-boot-dependencies` 中对应的模块版本属性。
+默认版本来自 `.mvn/maven.config` 中的 `revision=4.2.0` 和 `changelist=-SNAPSHOT`。发布或覆盖单个框架模块版本时，可使用 `hdfk7-boot-dependencies` 中对应的模块版本属性。
 
 ## 项目地址
 
