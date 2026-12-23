@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<constraint-mappings xmlns="https://jakarta.ee/xml/ns/validation/mapping" version="3.0">
+    <!-- Remove this compatibility mapping when Spring Cloud Gateway moves @Valid to the container elements. -->
+    <bean class="org.springframework.cloud.gateway.config.GatewayProperties" ignore-annotations="false">
+        <field name="routes" ignore-annotations="true">
+            <container-element-type type-argument-index="0">
+                <valid/>
+            </container-element-type>
+            <constraint annotation="jakarta.validation.constraints.NotNull"/>
+        </field>
+    </bean>
+    <bean class="org.springframework.cloud.gateway.route.RouteDefinition" ignore-annotations="false">
+        <field name="predicates" ignore-annotations="true">
+            <container-element-type type-argument-index="0">
+                <valid/>
+            </container-element-type>
+            <constraint annotation="jakarta.validation.constraints.NotEmpty"/>
+        </field>
+        <field name="filters" ignore-annotations="true">
+            <container-element-type type-argument-index="0">
+                <valid/>
+            </container-element-type>
+        </field>
+    </bean>
+</constraint-mappings>

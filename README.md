@@ -1,6 +1,6 @@
 # hdfk7-boot
 
-`hdfk7-boot` 是一套基于 Spring Boot 4.1.3、Spring Cloud 2025.1.5、Spring Cloud Alibaba 2025.1.0.0 和 Java 21 的微服务基础框架。项目通过 BOM、父 POM、公共协议模块和多个 starter 统一依赖版本与基础能力，并提供 Spring MVC 服务和 Gateway 示例。
+`hdfk7-boot` 是一套基于 Spring Boot 4.1.4、Spring Cloud 2025.1.6、Spring Cloud Alibaba 2025.1.0.0 和 Java 21 的微服务基础框架。项目通过 BOM、父 POM、公共协议模块和多个 starter 统一依赖版本与基础能力，并提供 Spring MVC 服务和 Gateway 示例。
 
 ## 功能
 
@@ -13,7 +13,7 @@
 - 统一返回结果、统一异常处理
 - 雪花算法 ID 生成器
 - 日志切面、防重复提交切面
-- Hutool、Jackson、MapStruct、Springdoc OpenAPI 3.2.0、Scalar
+- Hutool、Jackson、MapStruct、Springdoc OpenAPI 3.2.1、Scalar
 - Gateway 和普通 Web 服务示例工程
 
 ## 模块
@@ -36,26 +36,26 @@
 当前版本：
 
 ```text
-4.0.1-SNAPSHOT
+4.0.1
 ```
 
 适配版本：
 
 | 依赖 | 版本 |
 | --- | --- |
-| Spring Boot | `4.1.3` |
-| Spring Cloud | `2025.1.5` |
+| Spring Boot | `4.1.4` |
+| Spring Cloud | `2025.1.6` |
 | Spring Cloud Alibaba | `2025.1.0.0` |
 | Nacos Client | `3.1.1` |
-| Springdoc OpenAPI | `3.2.0` |
-| Swagger Annotations | `2.2.55` |
+| Springdoc OpenAPI | `3.2.1` |
+| Swagger Annotations | `2.2.56` |
 | Redisson | `4.8.0` |
-| MyBatis-Plus | `3.5.18.1` |
+| MyBatis-Plus | `3.5.19` |
 | ShardingSphere | `5.5.3` |
 | Hutool | `5.8.48` |
 | MapStruct | `1.6.3` |
 | XXL-JOB | `3.5.0` |
-| Flatten Maven Plugin | `1.9.0` |
+| Flatten Maven Plugin | `1.10.1` |
 | Java | `21` |
 
 ### Nacos Client 版本管理
@@ -70,7 +70,7 @@ Nacos Client 由 Spring Cloud Alibaba BOM 管理。`2025.1.0.0` 对应 `3.1.1`�
 <parent>
     <groupId>cn.hdfk7.boot</groupId>
     <artifactId>hdfk7-boot-parent</artifactId>
-    <version>4.0.1-SNAPSHOT</version>
+    <version>4.0.1</version>
 </parent>
 ```
 
@@ -82,7 +82,7 @@ Nacos Client 由 Spring Cloud Alibaba BOM 管理。`2025.1.0.0` 对应 `3.1.1`�
         <dependency>
             <groupId>cn.hdfk7.boot</groupId>
             <artifactId>hdfk7-boot-dependencies</artifactId>
-            <version>4.0.1-SNAPSHOT</version>
+            <version>4.0.1</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -146,7 +146,7 @@ spring:
       - nacos:${spring.application.name}?refreshEnabled=true
 ```
 
-当前 BOM 管理 Springdoc 3.2.0。以下配置显式选择 OpenAPI 3.0。仓库内两个示例的本地 application.yml 仅包含 Nacos 接入配置。
+当前 BOM 管理 Springdoc 3.2.1。以下配置显式选择 OpenAPI 3.0。仓库内两个示例的本地 application.yml 仅包含 Nacos 接入配置。
 
 ```yaml
 springdoc:
@@ -264,7 +264,7 @@ algorithmClassName: cn.hdfk7.boot.starter.shardingsphere.algorithm.HalfYearRange
 mvn -f pom.xml clean install
 ```
 
-默认版本来自 `.mvn/maven.config` 中的 `revision=4.0.1` 和 `changelist=-SNAPSHOT`。发布或覆盖单个框架模块版本时，可使用 `hdfk7-boot-dependencies` 中对应的模块版本属性。
+默认版本来自 `.mvn/maven.config` 中的 `revision=4.0.1`，`changelist` 为空。发布或覆盖单个框架模块版本时，可使用 `hdfk7-boot-dependencies` 中对应的模块版本属性。
 
 ## 项目地址
 
